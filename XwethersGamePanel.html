@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xwether Games Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    :root {
+      --main-color: #9b5cff;
+      --secondary-color: #6d3dff;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.18);
+      --text: white;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #120024, #2a0057, #5a00c7);
+      overflow-x: hidden;
+      color: var(--text);
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(155,92,255,0.45), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(80,0,255,0.4), transparent 35%);
+      z-index: -1;
+      animation: pulseBG 8s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseBG {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+    .navbar {
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 0 15px rgba(255,255,255,0.5);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 12px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+      font-size: 15px;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 18px rgba(155,92,255,0.6);
+    }
+
+    .container {
+      width: 100%;
+      padding: 50px 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .glass-panel {
+      width: 100%;
+      max-width: 1200px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border);
+      border-radius: 35px;
+      backdrop-filter: blur(24px);
+      padding: 35px;
+      animation: fadeIn 1s ease;
+      box-shadow: 0 0 40px rgba(0,0,0,0.35);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .section-subtitle {
+      opacity: 0.8;
+      margin-bottom: 35px;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .game-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 30px;
+      padding: 25px;
+      text-align: center;
+      transition: 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      top: -100px;
+      right: -100px;
+      transition: 0.4s ease;
+    }
+
+    .game-card:hover::before {
+      transform: scale(1.3);
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 0 25px rgba(155,92,255,0.55);
+    }
+
+    .game-title {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .game-description {
+      font-size: 14px;
+      opacity: 0.75;
+      margin-bottom: 22px;
+      min-height: 45px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .play-btn:hover {
+      background: rgba(255,255,255,0.18);
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(255,255,255,0.25);
+    }
+
+    .tab {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .about-box,
+    .settings-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 30px;
+      padding: 30px;
+      border: 1px solid rgba(255,255,255,0.15);
+      line-height: 1.9;
+    }
+
+    .color-picker {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .color-btn {
+      width: 55px;
+      height: 55px;
+      border-radius: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .color-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      opacity: 0.7;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .glass-panel {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">🎮 Xwether Games</div>
+
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="showTab('games')">Games</button>
+      <button class="nav-btn" onclick="showTab('about')">About</button>
+      <button class="nav-btn" onclick="showTab('settings')">Settings</button>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="glass-panel">
+
+      <div id="games" class="tab active">
+        <h1 class="section-title">Game Panel</h1>
+        <p class="section-subtitle">Play awesome games with a smooth glass UI.</p>
+
+        <div class="games-grid">
+
+          <div class="game-card">
+            <div class="game-title">Roblox</div>
+            <div class="game-description">Play millions of games and experiences online.</div>
+            <a class="play-btn" href="https://roblox.com" target="_blank">Launch</a>
+          </div>
+
+          <div class="game-card">
+            <div class="game-title">Cool Math Games</div>
+            <div class="game-description">Fun browser games, puzzles, strategy and more.</div>
+            <a class="play-btn" href="https://coolmathgames.com" target="_blank">Launch</a>
+          </div>
+
+          <div class="game-card">
+            <div class="game-title">Granny Games</div>
+            <div class="game-description">Explore scary survival and horror-style games.</div>
+            <a class="play-btn" href="https://granny-games.com/" target="_blank">Launch</a>
+          </div>
+
+          <div class="game-card">
+            <div class="game-title">Minecraft</div>
+            <div class="game-description">Build, survive, and create worlds online.</div>
+            <a class="play-btn" href="https://minecraft.net" target="_blank">Launch</a>
+          </div>
+
+          <div class="game-card">
+            <div class="game-title">Steam</div>
+            <div class="game-description">Download and play thousands of PC games.</div>
+            <a class="play-btn" href="https://store.steampowered.com" target="_blank">Launch</a>
+          </div>
+
+          <div class="game-card">
+            <div class="game-title">Crazy Games</div>
+            <div class="game-description">Instant browser games with no download required.</div>
+            <a class="play-btn" href="https://crazygames.com" target="_blank">Launch</a>
+          </div>
+
+        </div>
+      </div>
+
+      <div id="about" class="tab">
+        <h1 class="section-title">About</h1>
+
+        <div class="about-box">
+          <p>
+            Welcome to the Xwether Games Panel.
+            This website was designed with a futuristic purple glassmorphism UI,
+            animated buttons, smooth transitions, and customizable colors.
+          </p>
+
+          <br>
+
+          <p>
+            Made by Xwether © May 14, 2026
+          </p>
+        </div>
+      </div>
+
+      <div id="settings" class="tab">
+        <h1 class="section-title">Settings</h1>
+
+        <div class="settings-box">
+          <p>Select a color theme:</p>
+
+          <div class="color-picker">
+            <div class="color-btn" style="background:#9b5cff" onclick="changeTheme('#9b5cff','#6d3dff')"></div>
+            <div class="color-btn" style="background:#ff4fd8" onclick="changeTheme('#ff4fd8','#ff1493')"></div>
+            <div class="color-btn" style="background:#00c3ff" onclick="changeTheme('#00c3ff','#0066ff')"></div>
+            <div class="color-btn" style="background:#00ff9d" onclick="changeTheme('#00ff9d','#00b96b')"></div>
+            <div class="color-btn" style="background:#ff8c42" onclick="changeTheme('#ff8c42','#ff5722')"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    Xwether Games Panel • Glass UI • 2026
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    function changeTheme(primary, secondary) {
+      document.documentElement.style.setProperty('--main-color', primary);
+      document.documentElement.style.setProperty('--secondary-color', secondary);
+
+      document.body.style.background = `linear-gradient(135deg, ${secondary}, #1b0037, ${primary})`;
+    }
+
+    // Floating animation effect
+    document.querySelectorAll('.game-card').forEach((card, index) => {
+      card.animate([
+        { transform: 'translateY(0px)' },
+        { transform: 'translateY(-8px)' },
+        { transform: 'translateY(0px)' }
+      ], {
+        duration: 4000 + index * 250,
+        iterations: Infinity
+      });
+    });
+  </script>
+
+</body>
+</html>
